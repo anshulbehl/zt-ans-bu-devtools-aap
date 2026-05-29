@@ -5,10 +5,10 @@ antora:
   modules:
     - name: module-01
       label: "Exploring the Lab Environment"
-      solveButton: true
+      solveButton: false
     - name: module-02
       label: "Writing and Running Your First Playbook"
-      solveButton: true
+      solveButton: false
 
 tabs:
   - name: AAP Controller

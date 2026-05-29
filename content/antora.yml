@@ -6,3 +6,5 @@ nav:
 asciidoc:
   attributes:
     environment_variables: true
+    page-pagination: true
+    release-version: master
