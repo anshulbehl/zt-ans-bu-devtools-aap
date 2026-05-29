@@ -9,6 +9,7 @@ AAP_HOST="https://localhost"
 AAP_USER="admin"
 AAP_PASS="ansible123!"
 GITEA_URL="https://gitea-${GUID}.${DOMAIN}"
+GITEA_INTERNAL="http://gitea:3000"
 
 ###############################################################################
 # 1. Wait for AAP to be ready
@@ -53,7 +54,53 @@ export CONTROLLER_OAUTH_TOKEN
 TOKEN_VAR="controller_oauth_token=${CONTROLLER_OAUTH_TOKEN}"
 
 ###############################################################################
-# 3. Create inline configure playbook
+# 3. Create Gitea student user and lab-playbooks repository
+###############################################################################
+
+echo "Waiting for Gitea to be ready..."
+for i in $(seq 1 30); do
+    CODE=$(curl -s -o /dev/null -w "%{http_code}" "${GITEA_INTERNAL}/api/v1/version" 2>/dev/null)
+    if [ "$CODE" = "200" ]; then
+        echo "  Gitea ready (attempt $i)"
+        break
+    fi
+    if [ "$i" = "30" ]; then
+        echo "FATAL: Gitea not ready after 30 attempts"
+        exit 1
+    fi
+    echo "  waiting... (attempt $i, HTTP $CODE)"
+    sleep 10
+done
+
+echo "Creating Gitea student user..."
+curl -s -X POST "${GITEA_INTERNAL}/api/v1/admin/users" \
+    -H "Content-Type: application/json" \
+    -u "gitea:ansible123!" \
+    -d '{
+        "username": "student",
+        "password": "ansible123!",
+        "email": "student@lab.example.com",
+        "must_change_password": false,
+        "login_name": "student",
+        "source_id": 0
+    }' > /dev/null
+
+echo "Creating lab-playbooks repository under student user..."
+curl -s -X POST "${GITEA_INTERNAL}/api/v1/user/repos" \
+    -H "Content-Type: application/json" \
+    -u "student:ansible123!" \
+    -d '{
+        "name": "lab-playbooks",
+        "description": "Student lab playbooks",
+        "private": false,
+        "auto_init": true,
+        "default_branch": "main"
+    }' > /dev/null
+
+echo "  Gitea setup complete"
+
+###############################################################################
+# 4. Create inline configure playbook
 ###############################################################################
 
 export CONTROLLER_HOST="${AAP_HOST}"
@@ -92,7 +139,7 @@ cat > /tmp/configure-aap.yml << 'PLAYBOOK'
         organization: "Default"
         credential_type: "Source Control"
         inputs:
-          username: gitea
+          username: student
           password: ansible123!
         state: present
 
@@ -101,7 +148,7 @@ cat > /tmp/configure-aap.yml << 'PLAYBOOK'
         name: "Lab Project"
         organization: "Default"
         scm_type: git
-        scm_url: "{{ gitea_url }}/student/lab-playbooks.git"
+        scm_url: "http://gitea:3000/student/lab-playbooks.git"
         scm_branch: main
         scm_update_on_launch: true
         credential: "Gitea Credential"
@@ -134,12 +181,11 @@ cat > /tmp/configure-aap.yml << 'PLAYBOOK'
 PLAYBOOK
 
 ###############################################################################
-# 4. Run the configure playbook
+# 5. Run the configure playbook
 ###############################################################################
 
 ansible-playbook /tmp/configure-aap.yml \
-  -e "${TOKEN_VAR}" \
-  -e "gitea_url=${GITEA_URL}"
+  -e "${TOKEN_VAR}"
 
 echo ""
 echo "Control configure phase complete."

@@ -50,12 +50,8 @@ sudo -u rhel git config --global http.sslVerify false
 
 # Configure git credential storage for Gitea
 sudo -u rhel git config --global credential.helper store
-echo "http://gitea:ansible123!@gitea:3000" \
+echo "http://student:ansible123!@gitea:3000" \
   | sudo -u rhel tee /home/rhel/.git-credentials > /dev/null
 sudo -u rhel chmod 600 /home/rhel/.git-credentials
-
-# Prepare lab workspace
-mkdir -p /home/rhel/lab-playbooks
-chown -R rhel:rhel /home/rhel/lab-playbooks
 
 echo "=== code-server setup complete ==="
