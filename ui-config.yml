@@ -1,0 +1,24 @@
+---
+antora:
+  name: modules
+  dir: www
+  modules:
+    - name: module-01
+      label: "Exploring the Lab Environment"
+      solveButton: true
+    - name: module-02
+      label: "Writing and Running Your First Playbook"
+      solveButton: true
+
+tabs:
+  - name: AAP Controller
+    url: "https://control-${guid}.${domain}/"
+    external: false
+  - name: VS Code
+    url: "https://vscode-${guid}.${domain}/"
+    external: false
+  - name: Gitea
+    url: "https://gitea-${guid}.${domain}/"
+    external: false
+  - name: Terminal
+    url: /wetty_vscode

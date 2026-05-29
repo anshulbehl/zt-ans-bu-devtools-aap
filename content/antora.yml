@@ -1,0 +1,8 @@
+name: modules
+title: AAP Developer Tools Lab
+version: master
+nav:
+  - modules/ROOT/nav.adoc
+asciidoc:
+  attributes:
+    environment_variables: true

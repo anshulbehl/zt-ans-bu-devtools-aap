@@ -1,0 +1,60 @@
+= AAP Developer Tools Lab
+
+== Overview
+
+In this lab you will learn the developer workflow for Ansible Automation Platform. You will use VS Code (code-server) to write Ansible playbooks, push them to a Gitea repository, and execute them through AAP's automation controller.
+
+== Lab Environment
+
+Your lab environment includes the following components:
+
+[cols="1,2",options="header"]
+|===
+| Component | Description
+
+| *AAP Controller*
+| Ansible Automation Platform 2.6 automation controller for running jobs.
+
+| *VS Code (code-server)*
+| Browser-based IDE pre-configured with the Ansible extension.
+
+| *Gitea*
+| Lightweight Git server hosting your `lab-playbooks` repository.
+
+| *node1*
+| A managed RHEL 9.5 host to run playbooks against.
+|===
+
+== Student Workflow
+
+. Open *VS Code* from the tabs above to write Ansible playbooks.
+. Commit and push your playbooks to the *Gitea* repository.
+. Open the *AAP Controller* to create a Job Template referencing your playbook.
+. Launch the job and verify results on *node1*.
+
+== Pre-configured Resources
+
+The following AAP resources have been set up for you:
+
+* *Lab Machine Credential*: SSH credential for connecting to managed nodes.
+* *Gitea Credential*: Source control credential for the Gitea repository.
+* *Lab Project*: Linked to the `lab-playbooks` Gitea repository with auto-sync on launch.
+* *Lab Inventory*: Contains `node1` as a managed host.
+
+You will create your own Job Templates during the exercises.
+
+== Credentials
+
+[cols="1,1,1",options="header"]
+|===
+| Service | Username | Password
+
+| AAP Controller | `admin` | `ansible123!`
+| Gitea | `student` | `ansible123!`
+| Managed nodes | `rhel` | `ansible123!`
+|===
+
+== Modules
+
+* xref:module-01.adoc[Module 1: Exploring the Lab Environment]
+* xref:module-02.adoc[Module 2: Writing and Running Your First Playbook]

@@ -1,0 +1,62 @@
+= Module 1: Exploring the Lab Environment
+
+== Objectives
+
+* Familiarize yourself with the lab environment components.
+* Verify connectivity to the AAP controller, VS Code, and Gitea.
+* Understand the pre-configured AAP resources.
+
+== Step 1: Access the AAP Controller
+
+. Click the *AAP Controller* tab above.
+. Log in with username `admin` and password `ansible123!`.
+. Navigate to *Resources > Inventories* and confirm the *Lab Inventory* exists.
+. Navigate to *Resources > Projects* and confirm the *Lab Project* is synced.
+. Navigate to *Resources > Credentials* and review the available credentials.
+
+== Step 2: Access VS Code
+
+. Click the *VS Code* tab above to open the browser-based IDE.
+. Open the integrated terminal using *Terminal > New Terminal*.
+. Verify Git is configured:
++
+[source,bash]
+----
+git config --list
+----
++
+You should see the pre-configured user name and email.
+
+== Step 3: Access Gitea
+
+. Click the *Gitea* tab above.
+. Log in with username `student` and password `ansible123!`.
+. Verify the `lab-playbooks` repository exists under the *student* organization.
+
+== Step 4: Clone the Repository in VS Code
+
+. In VS Code's terminal, clone the Gitea repository:
++
+[source,bash]
+----
+cd /home/rhel
+git clone http://gitea:3000/student/lab-playbooks.git
+cd lab-playbooks
+----
+
+. Open the cloned folder in VS Code using *File > Open Folder* and selecting `/home/rhel/lab-playbooks`.
+
+== Step 5: Test Connectivity to Managed Nodes
+
+. From the VS Code terminal, verify SSH access to `node1`:
++
+[source,bash]
+----
+ssh rhel@node1 hostname
+----
++
+Type `yes` to accept the host key if prompted. The password is `ansible123!`.
+
+== Summary
+
+You have verified access to all lab components: AAP controller, VS Code, Gitea, and the managed node. In the next module, you will write your first playbook and run it through AAP.

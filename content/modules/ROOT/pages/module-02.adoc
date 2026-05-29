@@ -1,0 +1,98 @@
+= Module 2: Writing and Running Your First Playbook
+
+== Objectives
+
+* Write an Ansible playbook using VS Code.
+* Push the playbook to Gitea.
+* Create and launch a Job Template in AAP.
+* Verify the job output.
+
+== Step 1: Create a Playbook in VS Code
+
+. In VS Code, make sure you have the `lab-playbooks` folder open.
+. Create a new file called `hello.yml` with the following content:
++
+[source,yaml]
+----
+---
+- name: Hello World Playbook
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Print a greeting
+      ansible.builtin.debug:
+        msg: "Hello from {{ inventory_hostname }}!"
+
+    - name: Gather basic facts
+      ansible.builtin.setup:
+        gather_subset:
+          - min
+
+    - name: Display OS information
+      ansible.builtin.debug:
+        msg: "Running {{ ansible_distribution }} {{ ansible_distribution_version }}"
+----
+
+. Save the file (*Ctrl+S*).
+
+== Step 2: Push to Gitea
+
+. In the VS Code terminal, commit and push your playbook:
++
+[source,bash]
+----
+cd /home/rhel/lab-playbooks
+git add hello.yml
+git commit -m "Add hello world playbook"
+git push origin main
+----
+
+. Switch to the *Gitea* tab and verify that `hello.yml` appears in the repository.
+
+== Step 3: Create a Job Template in AAP
+
+. Switch to the *AAP Controller* tab.
+. Navigate to *Resources > Templates* and click *Add > Add job template*.
+. Fill in the following fields:
++
+[cols="1,2",options="header"]
+|===
+| Field | Value
+
+| Name | `Hello World`
+| Job Type | Run
+| Inventory | Lab Inventory
+| Project | Lab Project
+| Playbook | `hello.yml`
+| Credentials | Lab Machine Credential
+|===
+
+. Click *Save*.
+
+== Step 4: Launch the Job
+
+. On the *Hello World* template page, click *Launch*.
+. Watch the job output in real time.
+. Verify that the debug messages appear for `node1`, showing the greeting and OS information.
+
+== Step 5: Review Job Results
+
+. After the job completes, review the output:
+** The first task should show "Hello from node1!".
+** The third task should display the RHEL distribution and version.
+. Navigate to *Views > Jobs* to see the job in the history.
+. Click on the job to review per-host summaries and individual task events.
+
+== Challenge (Optional)
+
+Try extending your playbook with additional tasks:
+
+* Install a package (e.g., `tree`) using `ansible.builtin.dnf`.
+* Create a file on the managed node using `ansible.builtin.copy`.
+* Add a second playbook and create another Job Template for it.
+
+Remember to commit, push, and sync the project before launching new jobs.
+
+== Summary
+
+You have completed the full developer workflow: writing a playbook in VS Code, pushing it to Gitea, creating a Job Template in AAP, and running a job against a managed node. This workflow forms the foundation for developing and testing Ansible automation with AAP.

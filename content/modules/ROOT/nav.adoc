@@ -1,0 +1,4 @@
+* xref:index.adoc[Lab Overview]
+
+** xref:module-01.adoc[Exploring the Lab Environment]
+** xref:module-02.adoc[Writing and Running Your First Playbook]

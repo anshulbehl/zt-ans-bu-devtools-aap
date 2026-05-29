@@ -1,0 +1,62 @@
+---
+lab_name: AAP Developer Tools Lab
+lab_repo_name: zt-ans-bu-devtools-aap
+lab_type: zero-touch
+product: ansible
+blueprint: devtools
+
+interview:
+  audience: customers
+  event: catalog
+  aap_version: "2.6"
+  aap_image: aap-2.6-6-ceh-20260325
+  rhel_version: "9.5"
+  rhel_image: rhel-9.5
+  managed_nodes: 1
+  windows_nodes: 0
+  network_devices: none
+  scm: gitea
+  ide: vscode
+  eda: false
+  observability: none
+  chatops: none
+  ai_llm: false
+  idp: none
+  database: none
+  dashboard: none
+  hashicorp: none
+  policy: none
+  cmdb: none
+  module_count: 2
+  structure: guided
+  grading: shell
+  remote_desktop: false
+  cloud_credentials: none
+  aap_post_install: partial
+  duration: 60min
+  lifespan: 1h
+  multi_user: false
+  litemaas: false
+  health_webhook: false
+
+modules:
+  - name: module-01
+    title: Exploring the Lab Environment
+  - name: module-02
+    title: Writing and Running Your First Playbook
+
+services:
+  - name: AAP Controller
+    type: aap
+    host: control
+  - name: VS Code
+    type: code-server
+    host: vscode
+    port: 8080
+  - name: Gitea
+    type: gitea
+    host: gitea
+    port: 3000
+  - name: node1
+    type: managed-node
+    host: node1
